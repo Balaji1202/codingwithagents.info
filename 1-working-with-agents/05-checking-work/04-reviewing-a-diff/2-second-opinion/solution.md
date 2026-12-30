@@ -1,0 +1,5 @@
+For the search diff, a fresh agent session reliably finds the SQL injection; it's a well-known pattern, and models are good at spotting well-known patterns. It often also finds the missing tests and the `Statement` versus `PreparedStatement` inconsistency.
+
+It's less reliable on things that need your project's context or decisions: that the list endpoint caps results at 50 so search should too, that `ILIKE` wildcards in user input are a product question, or that `startsWith("q=")` ignores later parameters. It may also add findings that aren't real, such as "missing null check" on a value that can't be null. Check each one.
+
+The useful pattern: an agent review is a good **second** pass. It catches known bug patterns quickly, and it doesn't get tired on the fifth diff of the day. Your review catches what depends on the brief, the product, and the rest of the codebase. Use both, and keep your own first, so you aren't anchored by its list. Part 2 comes back to this in [AI code review](info:review-bots).

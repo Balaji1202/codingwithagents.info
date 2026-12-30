@@ -1,0 +1,7 @@
+1. **Mechanical.** One right answer. Brief: "Rename `list` to `newest` in `BookmarkStore` and every caller, including tests. No other changes." This is the one case where a test file changes in a refactor, because the tests call the method by name; the change must be the rename and nothing else.
+2. **Mostly mechanical, with a small decision.** Where the method goes and what it's called are choices, but small ones. Decide them in the brief ("add `Json.bookmark(Bookmark)`, remove `toJson`, keep the output byte-for-byte identical") and it becomes mechanical.
+3. **Design change.** A new dependency, new lifecycle (who closes the pool?), new configuration. Ask for options first, including "leave it", and decide.
+4. **Design change, disguised as cleanup.** Two engineers would write different helpers: what's the lambda's type, how are exceptions handled, does it also handle transactions? Decide the helper's signature yourself (or pick from the agent's options), then delegate replacing the three call sites.
+5. **Design change.** How to split, how to route, and where shared code such as `send` and `error` lives are all choices. Once you've decided the structure, the move itself is mechanical and a good job for the agent in a few small steps.
+
+The pattern: most "design changes" turn into mechanical work once you've made the decision. The skill is noticing the decision before the agent makes it for you.

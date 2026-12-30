@@ -1,0 +1,5 @@
+1. **Do it yourself.** One string in one place. Briefing takes longer than typing.
+2. **Agent prepares, you run.** Let it write the `DELETE ... WHERE created_at < now() - interval '1 year'` and a `SELECT count(*)` with the same `WHERE` to run first. You read both, check the count, take a backup, and run it yourself. Never give an agent a production connection for this.
+3. **Decide first.** It's a product and security decision: private IP addresses can point at things inside a network. Ask the agent for the options and risks, decide, write it down, then delegate the code if you like.
+4. **Delegate**, then check the list against the code: it's exactly the kind of summary where agents invent or miss a status code ([Reading an unfamiliar codebase](info:reading-unfamiliar-code)).
+5. **Don't paste the logs.** They contain personal data. Search them yourself, or ask the agent to write a script that filters the logs and removes email addresses, and run it on your side. The agent can help reason about what it finds once the data is clean, if your company's rules allow it.
